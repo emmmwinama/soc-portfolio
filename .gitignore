@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Real logs and exports must never be committed. They can contain usernames,
+# hostnames, IPs and internal details belonging to someone else.
+*.evtx
+real-logs/
+exports/
+export/
+findings*.json
+*.pcap
+*.pcapng
+*.dmp
+*.vhdx
+*.iso
+
+# Editors and OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Real emails: keep them in an inbox/ folder, never commit them
+inbox/
+*.msg
+
+# Python packaging
+*.egg-info/
+build/
+dist/
+
+# Downloaded books: free to read, not ours to republish
+library/books/

@@ -1,0 +1,27 @@
+title: PsExec Service Installed
+id: c016afee-219e-4b3c-8489-6319284e66af
+status: experimental
+description: |
+  Detects the PSEXESVC service being installed, which happens when PsExec runs commands on this host
+  from another machine. Common in administration and in lateral movement alike: check who ran it.
+references:
+  - https://attack.mitre.org/techniques/T1569/002/
+  - https://learn.microsoft.com/sysinternals/downloads/psexec
+author: Emmanuel Mwinama
+date: 2026-10-04
+tags:
+  - attack.execution
+  - attack.lateral-movement
+  - attack.t1569.002
+  - attack.t1021.002
+logsource:
+  product: windows
+  service: system
+detection:
+  selection:
+    EventID: 7045
+    ServiceName: PSEXESVC
+  condition: selection
+falsepositives:
+  - Administrators using PsExec (renamed copies with -r will not match this rule)
+level: medium

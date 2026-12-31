@@ -1,0 +1,29 @@
+title: Member Added to Local Administrators Group
+id: 88c702a7-5a72-4232-aa14-2b11b8bbd154
+status: experimental
+description: |
+  Detects an account being added to the built-in Administrators group.
+  Attackers do this to keep privileged access after a compromise.
+  Matching on the group SID instead of its name keeps the rule working on
+  non-English Windows, where the group is called e.g. "Administrateurs".
+references:
+  - https://attack.mitre.org/techniques/T1098/
+  - https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4732
+author: Emmanuel Mwinama
+date: 2026-10-03
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1098
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4732
+    TargetSid: 'S-1-5-32-544'
+  condition: selection
+falsepositives:
+  - Planned administrative changes; check against change tickets
+  - Endpoint management tools that add support accounts
+level: medium

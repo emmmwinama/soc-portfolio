@@ -1,0 +1,24 @@
+title: Direct Root Login over SSH
+id: a958f458-773d-4558-8519-b18816f11657
+status: experimental
+description: |
+  Detects a successful SSH login straight to root. Hardened servers set PermitRootLogin no so that
+  every admin action is tied to a named account first.
+references:
+  - https://attack.mitre.org/techniques/T1078/003/
+author: Emmanuel Mwinama
+date: 2026-10-04
+tags:
+  - attack.initial-access
+  - attack.t1078.003
+logsource:
+  product: linux
+  service: sshd
+detection:
+  keywords:
+    - 'Accepted password for root from'
+    - 'Accepted publickey for root from'
+  condition: keywords
+falsepositives:
+  - Break-glass access on servers that still allow root login
+level: medium

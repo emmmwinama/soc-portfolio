@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "soc-toolkit"
+version = "0.2.0"
+description = "Blue-team command-line tools: log analysis, phishing triage and IOC extraction, mapped to MITRE ATT&CK."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Emmanuel Mwinama" }]
+dependencies = []
+
+[project.optional-dependencies]
+evtx = ["python-evtx>=0.8"]   # read .evtx files directly (otherwise use wevtutil XML exports)
+pdf = ["pypdf>=4"]            # extract IOCs from PDF reports
+sigma = ["PyYAML>=6"]         # full YAML for Sigma rules (a built-in parser handles normal rules without it)
+
+[project.scripts]
+soc = "soc.cli:main"
+loganalyzer = "loganalyzer.cli:main"
+phishanalyzer = "phishanalyzer.cli:main"
+iocextract = "iocextract.cli:main"
+
+# Each tool keeps its own folder (so it stays readable and runnable on its own); this maps them into one install.
+[tool.setuptools]
+packages = [
+    "soc", "soccommon",
+    "loganalyzer", "loganalyzer.parsers", "loganalyzer.detections",
+    "phishanalyzer",
+    "iocextract",
+]
+
+[tool.setuptools.package-dir]
+soc = "shared/soc"
+soccommon = "shared/soccommon"
+loganalyzer = "log-analyzer/loganalyzer"
+"loganalyzer.parsers" = "log-analyzer/loganalyzer/parsers"
+"loganalyzer.detections" = "log-analyzer/loganalyzer/detections"
+phishanalyzer = "phish-analyzer/phishanalyzer"
+iocextract = "ioc-extractor/iocextract"

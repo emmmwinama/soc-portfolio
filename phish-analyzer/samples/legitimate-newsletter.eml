@@ -1,0 +1,38 @@
+Return-Path: <bounces+news@em.contoso-news.example>
+Received: from mx-in.contoso.example (mx-in.contoso.example [10.20.0.5]) by
+ mbx01.contoso.example with ESMTPS id 4Xk2; Sat, 3 Oct 2026 07:00:03 +0000
+Received: from o1.em.contoso-news.example (o1.em.contoso-news.example
+ [192.0.2.15]) by mx-in.contoso.example with ESMTPS id 4Xk2; Sat, 3 Oct 2026
+ 07:00:01 +0000
+Authentication-Results: mx-in.contoso.example; spf=pass
+ smtp.mailfrom=em.contoso-news.example; dkim=pass
+ header.d=contoso-news.example; dmarc=pass header.from=contoso-news.example
+From: "Contoso Weekly" <weekly@contoso-news.example>
+To: jdoe@contoso.example
+Subject: This week at Contoso: new canteen menu and the IT drop-in
+Date: Sat, 03 Oct 2026 07:00:00 +0000
+Message-ID: <weekly-2026-40@contoso-news.example>
+List-Unsubscribe: <https://contoso-news.example/unsubscribe?id=jdoe>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============1150746385655987639=="
+
+--===============1150746385655987639==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+This week: the new canteen menu, and IT drop-in hours on Thursday.
+Read more: https://contoso-news.example/weekly/40
+
+--===============1150746385655987639==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><h1>This week at Contoso</h1><p>The <a href=3D"https://contoso-ne=
+ws.example/weekly/40#canteen">new canteen menu</a> starts Monday.</p><p>IT dr=
+op-in hours: Thursday 14:00. <a href=3D"https://contoso-news.example/weekly/4=
+0#it">Details</a></p><p><a href=3D"https://contoso-news.example/unsubscribe?i=
+d=3Djdoe">Unsubscribe</a></p></body></html>
+
+--===============1150746385655987639==--

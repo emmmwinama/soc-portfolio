@@ -1,0 +1,58 @@
+Return-Path: <ap@northwind-supplies.example>
+Received: from mx-in.contoso.example (mx-in.contoso.example [10.20.0.5]) by
+ mbx01.contoso.example with ESMTPS id 4Xk2; Fri, 2 Oct 2026 15:02:44 +0000
+Received: from smtp.northwind-supplies.example
+ (smtp.northwind-supplies.example [198.51.100.41]) by mx-in.contoso.example
+ with ESMTPS id 4Xk2; Fri, 2 Oct 2026 15:02:41 +0000
+Authentication-Results: mx-in.contoso.example; spf=pass
+ smtp.mailfrom=northwind-supplies.example; dkim=pass
+ header.d=northwind-supplies.example; dmarc=none
+ header.from=northwind-supplies.example
+From: "Accounts Payable" <ap@northwind-supplies.example>
+To: finance@contoso.example
+Subject: Overdue invoice 88231 - remittance advice
+Date: Fri, 02 Oct 2026 15:02:38 +0000
+Message-ID: <20261002150238.9921@northwind-supplies.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============4629697458298449487=="
+
+--===============4629697458298449487==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Please find the overdue invoice and remittance advice attached.
+Payment is due within 2 days. The archive password is: 4471
+
+Our bank details have changed; the new account is in the invoice.
+
+Regards,
+Accounts Payable
+
+--===============4629697458298449487==
+Content-Type: text/html
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Remittance_Advice.html"
+MIME-Version: 1.0
+
+PCFET0NUWVBFIGh0bWw+PGh0bWw+PGhlYWQ+PHRpdGxlPlNpZ24gaW4gdG8gdmlldyBkb2N1bWVu
+dDwvdGl0bGU+PC9oZWFkPjxib2R5PjxoMj5TaWduIGluIHRvIHZpZXcgdGhlIHJlbWl0dGFuY2Ug
+ZG9jdW1lbnQ8L2gyPjxmb3JtIGFjdGlvbj0iaHR0cHM6Ly8xOTguNTEuMTAwLjIwL2NvbGxlY3Qu
+cGhwIiBtZXRob2Q9InBvc3QiPjxpbnB1dCB0eXBlPSJlbWFpbCIgbmFtZT0idSIgcGxhY2Vob2xk
+ZXI9IkVtYWlsIj48aW5wdXQgdHlwZT0icGFzc3dvcmQiIG5hbWU9InAiPjxidXR0b24gdHlwZT0i
+c3VibWl0Ij5WaWV3IGRvY3VtZW50PC9idXR0b24+PC9mb3JtPjxzY3JpcHQ+dmFyIHM9YXRvYign
+ZG1sbGR5NW9kRzFzJyk7PC9zY3JpcHQ+PC9ib2R5PjwvaHRtbD4=
+
+--===============4629697458298449487==
+Content-Type: application/zip
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Invoice_88231.zip"
+MIME-Version: 1.0
+
+UEsDBBQAAQAAAABwQl0nm9sNKAAAACgAAAAUAAAASW52b2ljZV84ODIzMS5wZGYuanMvLyBzYW1w
+bGUgZmlsZSBmb3IgcGhpc2gtYW5hbHl6ZXIgdGVzdHMKUEsBAhQAFAABAAAAAHBCXSeb2w0oAAAA
+KAAAABQAAAAAAAAAAAAAAIABAAAAAEludm9pY2VfODgyMzEucGRmLmpzUEsFBgAAAAABAAEAQgAA
+AFoAAAAAAA==
+
+--===============4629697458298449487==--

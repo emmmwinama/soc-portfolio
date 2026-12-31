@@ -1,0 +1,23 @@
+title: Security Event Log Cleared
+id: 44ae32eb-6969-4b6b-ba4f-425f5a044b7d
+status: experimental
+description: |
+  Detects the Windows Security log being cleared. Attackers clear it to remove evidence of what
+  came before. Event 1102 is written by the Eventlog service itself, so it survives the clearing.
+references:
+  - https://attack.mitre.org/techniques/T1070/001/
+author: Emmanuel Mwinama
+date: 2026-10-04
+tags:
+  - attack.defense-evasion
+  - attack.t1070.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 1102
+  condition: selection
+falsepositives:
+  - Planned log maintenance (rare on modern systems, which roll logs over instead)
+level: high
